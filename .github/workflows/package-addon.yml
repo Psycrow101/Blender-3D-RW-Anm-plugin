@@ -1,0 +1,38 @@
+name: Package addon
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create addon zip archive
+        run: |
+          zip -r io_scene_rw_anm.zip io_scene_rw_anm \
+            -x "*/__pycache__/*" "*.pyc" "*.pyo"
+
+      - name: Upload addon archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: io_scene_rw_anm
+          path: io_scene_rw_anm.zip
+          if-no-files-found: error
+
+      - name: Attach archive to GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: io_scene_rw_anm.zip
