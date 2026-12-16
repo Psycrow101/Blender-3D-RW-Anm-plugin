@@ -1,6 +1,7 @@
 import bpy
 
-from bpy_extras import anim_utils
+if bpy.app.version >= (4, 4, 0):
+    from bpy_extras import anim_utils
 from dataclasses import dataclass
 from mathutils import Matrix, Quaternion, Vector
 from os import path

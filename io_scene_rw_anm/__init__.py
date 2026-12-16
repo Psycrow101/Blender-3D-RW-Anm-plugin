@@ -56,7 +56,11 @@ class ImportRenderWareAnm(bpy.types.Operator, ImportHelper):
         min=0.0,
     )
 
-    files: CollectionProperty(type=bpy.types.PropertyGroup)
+    # Blender 5.0 requires the proper OperatorFileListElement type for the file list
+    if bpy.app.version >= (5, 0, 0):
+        files: CollectionProperty(type=bpy.types.OperatorFileListElement)
+    else:
+        files: CollectionProperty(type=bpy.types.PropertyGroup)
 
     def draw(self, context):
         layout = self.layout
